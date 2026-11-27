@@ -19,7 +19,7 @@
 | プロパティ | 内容 |
 |---|---|
 | `sfbk` | `'INFO'`, `'sdta'`, `'pdta'` → (サブチャンク ID → `IO_SoundFont_Chunk`) |
-| `pdtaMap` | `analyze()` の結果 ([[設計|Design]] の「analyze と pdtaMap」) |
+| `pdtaMap` | `analyze()` の結果 ([設計](https://github.com/yoya/IO_SoundFont/wiki/Design) の「analyze と pdtaMap」) |
 
 ## IO_SoundFont_Chunk
 
@@ -37,7 +37,7 @@
 |---|---|
 | `id` | サブチャンク ID (4 文字) |
 | `data` | 中身のバイト列 |
-| `detail` | 解釈した中身 ([[設計|Design]] の「detail のキー」) |
+| `detail` | 解釈した中身 ([設計](https://github.com/yoya/IO_SoundFont/wiki/Design) の「detail のキー」) |
 
 ## IO_SoundFont_Generator
 
