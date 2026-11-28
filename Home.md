@@ -44,6 +44,7 @@ composer を使わない場合は、IO_SoundFont と IO_Bit の `IO` を PHP の
 | [利用方](https://github.com/yoya/IO_SoundFont/wiki/Usage) | INFO を読む・プリセットからサンプルをたどる・書き換えて書き戻す・WAV にするコード例 |
 | [機能](https://github.com/yoya/IO_SoundFont/wiki/API) | クラスごとのプロパティとメソッドの一覧 |
 | [サンプル一覧](https://github.com/yoya/IO_SoundFont/wiki/Samples) | `sample/` のスクリプト (sfdump, sftree, sfextractsample) の使い方 |
+| [SoundFont 2 形式](https://github.com/yoya/IO_SoundFont/wiki/Format) | SoundFont 2 の構造の解説 (入門から実務まで、図付き) |
 
 # テスト
 
