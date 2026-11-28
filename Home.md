@@ -46,6 +46,16 @@ composer を使わない場合は、IO_SoundFont と IO_Bit の `IO` を PHP の
 | [サンプル一覧](https://github.com/yoya/IO_SoundFont/wiki/Samples) | `sample/` のスクリプト (sfdump, sftree, sfextractsample) の使い方 |
 | [SoundFont 2 形式](https://github.com/yoya/IO_SoundFont/wiki/Format) | SoundFont 2 の構造の解説 (入門から実務まで、図付き) |
 
+# 関連ライブラリ
+
+| ライブラリ | 関係 |
+|---|---|
+| [IO_Bit](https://github.com/yoya/IO_Bit/wiki) | バイト・ビット単位で読み書きする土台のライブラリ |
+| [IO_WAV](https://github.com/yoya/IO_WAV/wiki) | 同じ RIFF の形式 |
+| [IO_MIDI](https://github.com/yoya/IO_MIDI/wiki) | SoundFont の音色で鳴らす演奏データの形式 |
+
+ほかの音声の形式: [IO_MFi](https://github.com/yoya/IO_MFi/wiki), [IO_SMAF](https://github.com/yoya/IO_SMAF/wiki)。IO_* の全体は [IO_Bit の Wiki](https://github.com/yoya/IO_Bit/wiki) の一覧にあります。
+
 # テスト
 
 ```
