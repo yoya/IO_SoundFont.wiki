@@ -34,7 +34,8 @@ composer を使わない場合は、IO_SoundFont と IO_Bit の `IO` を PHP の
 - pdta のレコード (プリセット、インストゥルメント、バッグ、ジェネレータ、モジュレータ、サンプルヘッダ) を配列にする
 - プリセット → バッグ → ジェネレータ → インストゥルメント → サンプルの木構造をたどる・表示する
 - 16 ビットの PCM サンプルを WAV にする (ループ区間を繰り返して伸ばすこともできる)
-- .sf2 に書き出す。何も変えなければ元と同じバイト列、INFO の文字列や pdta のレコードを書き換えたらそこから作り直す
+- .sf2 に書き出す。何も変えなければ元と同じバイト列、INFO の文字列や pdta のレコードを書き換えたらそこから作り直す (`sample/sfrebuild.php`)
+- チャンク構造のダンプに、RIFF ヘッダ・各 LIST のヘッダ・各サブチャンクの元のバイト列を 16 進ダンプで添える (`sfdump.php -h`)
 
 # ページ一覧
 
@@ -43,7 +44,7 @@ composer を使わない場合は、IO_SoundFont と IO_Bit の `IO` を PHP の
 | [設計](https://github.com/yoya/IO_SoundFont/wiki/Design) | クラスの構成、sfbk と pdtaMap の形、レコードのキー、parse / analyze / build の流れ、既知の制限 |
 | [利用方](https://github.com/yoya/IO_SoundFont/wiki/Usage) | INFO を読む・プリセットからサンプルをたどる・書き換えて書き戻す・WAV にするコード例 |
 | [機能](https://github.com/yoya/IO_SoundFont/wiki/API) | クラスごとのプロパティとメソッドの一覧 |
-| [サンプル一覧](https://github.com/yoya/IO_SoundFont/wiki/Samples) | `sample/` のスクリプト (sfdump, sftree, sfextractsample) の使い方 |
+| [サンプル一覧](https://github.com/yoya/IO_SoundFont/wiki/Samples) | `sample/` のスクリプト (sfdump, sftree, sfextractsample, sfrebuild) の使い方 |
 | [SoundFont 2 形式](https://github.com/yoya/IO_SoundFont/wiki/Format) | SoundFont 2 の構造の解説 (入門から実務まで、図付き) |
 
 # 関連ライブラリ

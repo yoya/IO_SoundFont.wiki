@@ -7,9 +7,10 @@ composer を使わない場合は、include_path から `IO/SoundFont.php` を�
 
 | スクリプト | 使い方 | 内容 |
 |---|---|---|
-| `sfdump.php` | `<sf2>` | チャンク構造と中身を表示する |
+| `sfdump.php` | `[-h] <sf2>` または `[-h] -f <sf2>` | チャンク構造と中身を表示する。`-h` で 16 進ダンプを添える |
 | `sftree.php` | `<sf2>` | プリセットからサンプルまでの木構造を表示する |
 | `sfextractsample.php` | `<sf2> [<looptime>]` | プリセットから使われているサンプルを WAV に書き出す |
+| `sfrebuild.php` | `-f <sf2>` | parse して build した .sf2 を標準出力に出す |
 
 例の `test.sf2` は [[利用方|Usage]] と同じものです。
 
@@ -47,7 +48,26 @@ RIFF=>sfbk
   [1]  SampleName: EOS  Start: 0  End: 0  StartLoop: 0  EndLoop: 0  SampleRate: 0  OriginalPitch: 0  PitchCorrection: 0  SampleLink: 0  SampleType: 0
 ```
 
-pdta のレコードは、終端のレコードも含めてすべて表示します。
+pdta のレコードは、終端のレコードも含めてすべて表示します。ファイル名は `-f test.sf2` でも渡せます。引数が無いと使い方を表示して終了コード 1 で終わります。
+
+`-h` を付けると、RIFF ヘッダ・各 LIST のヘッダ・各サブチャンク (ヘッダと中身) の元のバイト列を、それぞれの表示の後に 16 進ダンプで出します。`-h` はファイル名の前でも後でも構いません。
+
+```
+% php sample/sfdump.php -h tests/data/bank.sf2
+RIFF=>sfbk
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000000  52 49 46 46 04 04 00 00  73 66 62 6b              RIFF    sfbk
+  LIST=>INFO
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000000                                       4c 49 53 54              LIST
+0x00000010  ac 00 00 00 49 4e 46 4f                              INFO
+    ifil: (size:4)
+      sfVersion: 2.04
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000010                           69 66 69 6c 04 00 00 00          ifil    
+0x00000020  02 00 04 00                                           
+(略)
+```
 
 ## sftree.php
 
@@ -91,9 +111,21 @@ name:'Sine' start:0 loop:16=>48 end:64 sampleRate:22050 originalPitch:60 pitchCo
 - ループ区間の無いサンプル (`EndLoop` が `StartLoop` 以下) は、秒数を与えても繰り返しません。
 - 引数が無いと使い方を表示して終了コード 1 で終わります。
 
+## sfrebuild.php
+
+parse した内容をそのまま build して標準出力に出します。`-f -` で標準入力から読みます。何も変えないので、元と同じバイト列になります (RIFF のサイズとデータの長さが合わないファイルでは、余りのバイトを書きません)。
+
+```
+% php sample/sfrebuild.php -f tests/data/bank.sf2 > out.sf2
+% cmp tests/data/bank.sf2 out.sf2 && echo same
+same
+```
+
+`-f` が無いか、ファイルが読めないときは使い方を表示して終了コード 1、parse や build で例外が出たときはメッセージを標準エラーに出して終了コード 1 で終わります。書き換えて書き出す例は [[利用方|Usage]] の「書き換えて書き戻す」にあります。
+
 ## 制限
 
-- `sfdump.php` と `sftree.php` は引数を確かめない。引数が無いと警告と例外になる。
+- `sftree.php` は引数を確かめない。引数が無いと警告と例外になる。
 - `sfextractsample.php` は `End` のサンプルまで含めて書き出すので、1 サンプル多い (`End` は仕様ではサンプルの直後の位置)。
 - `sfextractsample.php` はモノラル 16 ビットとして書き出す。ステレオの組 (`SampleLink`)、24 ビット (`sm24`)、ジェネレータによる開始・終了位置のずらし (`startAddrsOffset` など) は扱わない。
 - 同じサンプルを複数のゾーンが使うと、同じファイルを何度も書く。

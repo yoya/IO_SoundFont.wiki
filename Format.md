@@ -266,7 +266,7 @@ SoundFont を読むプログラムでは、次の点に気を付けます。
 | `fluidsynth -F out.wav file.sf2 song.mid` | SoundFont で MIDI を鳴らして WAV にする |
 | Polyphone | SoundFont を開いて編集する GUI のエディタ |
 | `xxd file.sf2 \| head` | 先頭のチャンクをバイト列で見る |
-| `php sample/sfdump.php file.sf2` | IO_SoundFont でサブチャンクの中身を出す |
+| `php sample/sfdump.php file.sf2` | IO_SoundFont でサブチャンクの中身を出す (`-h` でバイト列も) |
 | `php sample/sftree.php file.sf2` | IO_SoundFont でプリセットからサンプルまでの木を出す |
 | `php sample/sfextractsample.php file.sf2` | IO_SoundFont で、プリセットが使うサンプルを WAV に書き出す |
 

@@ -11,8 +11,8 @@
 | `parse($sfdata)` | .sf2 のデータを読み、`sfbk` に入れる。`true` を返す。ID が違えば `IO_SoundFont_Exception` |
 | `analyze()` | pdta のチャンクを解釈し、`pdtaMap` を作る |
 | `tree()` | プリセットからサンプルまでの木構造を表示する (中で `analyze()` を呼ぶ) |
-| `dump()` | チャンク構造と中身を表示する |
-| `build()` | .sf2 のデータを作って返す |
+| `dump($opts = array())` | チャンク構造と中身を表示する。`$opts['hexdump']` が真なら、RIFF ヘッダ・各 LIST のヘッダ (12 バイト)・各サブチャンク (ヘッダと中身) の元のバイト列を 16 進ダンプで添える |
+| `build()` | .sf2 のデータを作って文字列で返す。LIST と RIFF のサイズは計算し直す。4 文字でない ID のチャンクがあると `IO_SoundFont_Exception` |
 | `parseChunkLIST($reader)` / `buildChunkLIST($writer, $id_LIST, $chunkLIST)` | LIST を 1 個読む / 書く (`parse()` と `build()` の中で使う) |
 | `bagTree()` `generatorTree()` `modulatorTree()` `instrumentTree()` | `tree()` の中で使う表示 |
 
@@ -20,6 +20,8 @@
 |---|---|
 | `sfbk` | `'INFO'`, `'sdta'`, `'pdta'` → (サブチャンク ID → `IO_SoundFont_Chunk`) |
 | `pdtaMap` | `analyze()` の結果 ([設計](https://github.com/yoya/IO_SoundFont/wiki/Design) の「analyze と pdtaMap」) |
+| `_sfdata` | `parse()` に渡したデータ (`dump()` の 16 進ダンプ用) |
+| `_listOffsets` | `'INFO'`, `'sdta'`, `'pdta'` → LIST の入力の中での位置 (`dump()` の 16 進ダンプ用) |
 
 ## IO_SoundFont_Chunk
 
@@ -30,7 +32,7 @@
 | `parseChunkData()` | `data` を解釈して `detail` に入れる。すでに `detail` があれば何もしない |
 | `analyze($sfbk)` | インデックスの終わり (`_...End`) を付けた `detail` を返す。`phdr` では `[バンク][プリセット番号]` の配列 |
 | `buildChunkData()` | 書き出す中身。`detail` を書き換えていなければ `data`、書き換えていれば `detail` から作る |
-| `dump()` / `dumpChunkData()` | 表示する (`dump()` は中で `parseChunkData()` を呼ぶ) |
+| `dump($opts = array())` / `dumpChunkData()` | 表示する (`dump()` は中で `parseChunkData()` を呼ぶ。`$opts['hexdump']` と `$opts['bitio']` (入力を読んだ IO_Bit) があれば、ヘッダと中身を 16 進ダンプする) |
 | `IO_SoundFont_Chunk::stripInternalKeys($detail)` | レコードから `_` で始まるキーを除く |
 
 | プロパティ | 内容 |
@@ -38,6 +40,7 @@
 | `id` | サブチャンク ID (4 文字) |
 | `data` | 中身のバイト列 |
 | `detail` | 解釈した中身 ([設計](https://github.com/yoya/IO_SoundFont/wiki/Design) の「detail のキー」) |
+| `_offset` | 入力の中でのサブチャンクの位置。`parse()` で読んだものだけにあり、自分で作ったチャンクでは `null` (16 進ダンプしない) |
 
 ## IO_SoundFont_Generator
 

@@ -89,6 +89,8 @@ sfbk = array(
 `dump()` はサブチャンクごとに ID と大きさを表示し、`detail` があればその中身を表示します。
 INFO の文字列は末尾の NUL を除いて表示します。`smpl` はサンプル数 (`Samples/2`) だけです。
 
+`dump(array('hexdump' => true))` では、`RIFF=>sfbk` の行の後に RIFF ヘッダ (12 バイト)、`LIST=>...` の行の後に LIST のヘッダ (12 バイト)、各サブチャンクの表示の後にそのヘッダと中身を、`_sfdata` から IO_Bit の `hexdump()` で出します。位置は `parse()` が `_listOffsets` とチャンクの `_offset` に残したものです。
+
 ## エラー
 
 - RIFF, sfbk, LIST の ID が違うときは `IO_SoundFont_Exception` を投げます。
