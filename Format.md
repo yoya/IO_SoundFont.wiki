@@ -275,6 +275,24 @@ SoundFont を読むプログラムでは、次の点に気を付けます。
 INFO の文字列と版、`smpl` の 16 ビットのサンプル、pdta の 9 つの表を読みます。プリセットからサンプルまでをたどり、サンプルを WAV にし、.sf2 に書き戻せます。
 `irom`, `iver`, `sm24` などは解釈しません。そのほかの制限は [[設計|Design]] の「既知の制限」にあります。
 
+## 同じ Piano が二段の索引に登場する
+
+`bank.sf2` の bank 0 / preset 0 は Piano。preset 側には global zone と楽器を選ぶ zone があり、後者の instrument generator が Piano Inst を指す。さらに楽器側には 2 個の zone があり、どちらも sample A を参照する。2 zone はサンプル波形が 2 コピーあるという意味にはならない。
+
+このテストは各波形の後にゼロの sample point を 46 個置く。16 bit の smpl データなら 92 バイト。サンプルヘッダの位置は sample point 単位なので、ファイル上の位置を求める際に 2 倍する。次の音の先頭と前の音の終端との差を、すべて発音区間として数えるとこの余白まで混ざる。
+
+```mermaid
+flowchart TD
+A["preset 0 / bank 0"] --> B["global zone の設定"]
+A --> C["instrument → Piano Inst"]
+C --> D["楽器 zone 1"]
+C --> E["楽器 zone 2"]
+D --> F["同じ sample A"]
+E --> F
+```
+
+[テストデータ生成コード](https://github.com/yoya/IO_SoundFont/blob/master/tests/data/make.php) · [テストの期待値](https://github.com/yoya/IO_SoundFont/blob/master/tests/run.php)
+
 ## 仕様
 
 - [SoundFont Technical Specification 2.04](https://www.polyphone.io/doc/files/sf_specifications_v2.04.pdf) (E-mu Systems / Creative Technology。Polyphone が公開している写し)
