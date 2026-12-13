@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="white-space:pre" viewBox="0 0 800 492" width="800" height="492" font-family="sans-serif" font-size="11">
+  <rect width="800" height="492" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">ジェネレータ番号 0〜60 の地図 (種類ごとに色分け)</text>
+  <text x="20" y="46" fill="#666" font-size="11">列ごとに上から番号順。灰色は未使用・予約。青のサンプル系と 46・47 はインストゥルメントの層だけで使える</text>
+  <rect x="20" y="70" width="184" height="20" fill="#cfe3ff" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="84" fill="#222"><tspan font-family="monospace" font-weight="bold"> 0</tspan> startAddrsOffset</text>
+  <rect x="20" y="92" width="184" height="20" fill="#cfe3ff" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="106" fill="#222"><tspan font-family="monospace" font-weight="bold"> 1</tspan> endAddrsOffset</text>
+  <rect x="20" y="114" width="184" height="20" fill="#cfe3ff" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="128" fill="#222"><tspan font-family="monospace" font-weight="bold"> 2</tspan> startloopAddrsOffset</text>
+  <rect x="20" y="136" width="184" height="20" fill="#cfe3ff" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="150" fill="#222"><tspan font-family="monospace" font-weight="bold"> 3</tspan> endloopAddrsOffset</text>
+  <rect x="20" y="158" width="184" height="20" fill="#cfe3ff" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="172" fill="#222"><tspan font-family="monospace" font-weight="bold"> 4</tspan> startAddrsCoarseOffset</text>
+  <rect x="20" y="180" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="194" fill="#222"><tspan font-family="monospace" font-weight="bold"> 5</tspan> modLfoToPitch</text>
+  <rect x="20" y="202" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="216" fill="#222"><tspan font-family="monospace" font-weight="bold"> 6</tspan> vibLfoToPitch</text>
+  <rect x="20" y="224" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="238" fill="#222"><tspan font-family="monospace" font-weight="bold"> 7</tspan> modEnvToPitch</text>
+  <rect x="20" y="246" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="260" fill="#222"><tspan font-family="monospace" font-weight="bold"> 8</tspan> initialFilterFc</text>
+  <rect x="20" y="268" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="282" fill="#222"><tspan font-family="monospace" font-weight="bold"> 9</tspan> initialFilterQ</text>
+  <rect x="20" y="290" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="304" fill="#222"><tspan font-family="monospace" font-weight="bold">10</tspan> modLfoToFilterFc</text>
+  <rect x="20" y="312" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="326" fill="#222"><tspan font-family="monospace" font-weight="bold">11</tspan> modEnvToFilterFc</text>
+  <rect x="20" y="334" width="184" height="20" fill="#cfe3ff" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="348" fill="#222"><tspan font-family="monospace" font-weight="bold">12</tspan> endAddrsCoarseOffset</text>
+  <rect x="20" y="356" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="370" fill="#222"><tspan font-family="monospace" font-weight="bold">13</tspan> modLfoToVolume</text>
+  <rect x="20" y="378" width="184" height="20" fill="#eeeeee" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="392" fill="#222"><tspan font-family="monospace" font-weight="bold">14</tspan> unused1</text>
+  <rect x="20" y="400" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="26" y="414" fill="#222"><tspan font-family="monospace" font-weight="bold">15</tspan> chorusEffectsSend</text>
+  <rect x="210" y="70" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="84" fill="#222"><tspan font-family="monospace" font-weight="bold">16</tspan> reverbEffectsSend</text>
+  <rect x="210" y="92" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="106" fill="#222"><tspan font-family="monospace" font-weight="bold">17</tspan> pan</text>
+  <rect x="210" y="114" width="184" height="20" fill="#eeeeee" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="128" fill="#222"><tspan font-family="monospace" font-weight="bold">18</tspan> unused2</text>
+  <rect x="210" y="136" width="184" height="20" fill="#eeeeee" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="150" fill="#222"><tspan font-family="monospace" font-weight="bold">19</tspan> unused3</text>
+  <rect x="210" y="158" width="184" height="20" fill="#eeeeee" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="172" fill="#222"><tspan font-family="monospace" font-weight="bold">20</tspan> unused4</text>
+  <rect x="210" y="180" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="194" fill="#222"><tspan font-family="monospace" font-weight="bold">21</tspan> delayModLFO</text>
+  <rect x="210" y="202" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="216" fill="#222"><tspan font-family="monospace" font-weight="bold">22</tspan> freqModLFO</text>
+  <rect x="210" y="224" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="238" fill="#222"><tspan font-family="monospace" font-weight="bold">23</tspan> delayVibLFO</text>
+  <rect x="210" y="246" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="260" fill="#222"><tspan font-family="monospace" font-weight="bold">24</tspan> freqVibLFO</text>
+  <rect x="210" y="268" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="282" fill="#222"><tspan font-family="monospace" font-weight="bold">25</tspan> delayModEnv</text>
+  <rect x="210" y="290" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="304" fill="#222"><tspan font-family="monospace" font-weight="bold">26</tspan> attackModEnv</text>
+  <rect x="210" y="312" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="326" fill="#222"><tspan font-family="monospace" font-weight="bold">27</tspan> holdModEnv</text>
+  <rect x="210" y="334" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="348" fill="#222"><tspan font-family="monospace" font-weight="bold">28</tspan> decayModEnv</text>
+  <rect x="210" y="356" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="370" fill="#222"><tspan font-family="monospace" font-weight="bold">29</tspan> sustainModEnv</text>
+  <rect x="210" y="378" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="392" fill="#222"><tspan font-family="monospace" font-weight="bold">30</tspan> releaseModEnv</text>
+  <rect x="210" y="400" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="216" y="414" fill="#222"><tspan font-family="monospace" font-weight="bold">31</tspan> keynumToModEnvHold</text>
+  <rect x="400" y="70" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="84" fill="#222"><tspan font-family="monospace" font-weight="bold">32</tspan> keynumToModEnvDecay</text>
+  <rect x="400" y="92" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="106" fill="#222"><tspan font-family="monospace" font-weight="bold">33</tspan> delayVolEnv</text>
+  <rect x="400" y="114" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="128" fill="#222"><tspan font-family="monospace" font-weight="bold">34</tspan> attackVolEnv</text>
+  <rect x="400" y="136" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="150" fill="#222"><tspan font-family="monospace" font-weight="bold">35</tspan> holdVolEnv</text>
+  <rect x="400" y="158" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="172" fill="#222"><tspan font-family="monospace" font-weight="bold">36</tspan> decayVolEnv</text>
+  <rect x="400" y="180" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="194" fill="#222"><tspan font-family="monospace" font-weight="bold">37</tspan> sustainVolEnv</text>
+  <rect x="400" y="202" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="216" fill="#222"><tspan font-family="monospace" font-weight="bold">38</tspan> releaseVolEnv</text>
+  <rect x="400" y="224" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="238" fill="#222"><tspan font-family="monospace" font-weight="bold">39</tspan> keynumToVolEnvHold</text>
+  <rect x="400" y="246" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="260" fill="#222"><tspan font-family="monospace" font-weight="bold">40</tspan> keynumToVolEnvDecay</text>
+  <rect x="400" y="268" width="184" height="20" fill="#ffd6d6" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="282" fill="#222"><tspan font-family="monospace" font-weight="bold">41</tspan> instrument</text>
+  <rect x="400" y="290" width="184" height="20" fill="#eeeeee" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="304" fill="#222"><tspan font-family="monospace" font-weight="bold">42</tspan> reserved1</text>
+  <rect x="400" y="312" width="184" height="20" fill="#ffe9b8" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="326" fill="#222"><tspan font-family="monospace" font-weight="bold">43</tspan> keyRange</text>
+  <rect x="400" y="334" width="184" height="20" fill="#ffe9b8" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="348" fill="#222"><tspan font-family="monospace" font-weight="bold">44</tspan> velRange</text>
+  <rect x="400" y="356" width="184" height="20" fill="#cfe3ff" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="370" fill="#222"><tspan font-family="monospace" font-weight="bold">45</tspan> startloopAddrsCoarseOffset</text>
+  <rect x="400" y="378" width="184" height="20" fill="#e3d6ff" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="392" fill="#222"><tspan font-family="monospace" font-weight="bold">46</tspan> keynum</text>
+  <rect x="400" y="400" width="184" height="20" fill="#e3d6ff" stroke="#999" stroke-width="0.5"/>
+  <text x="406" y="414" fill="#222"><tspan font-family="monospace" font-weight="bold">47</tspan> velocity</text>
+  <rect x="590" y="70" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="596" y="84" fill="#222"><tspan font-family="monospace" font-weight="bold">48</tspan> initialAttenuation</text>
+  <rect x="590" y="92" width="184" height="20" fill="#eeeeee" stroke="#999" stroke-width="0.5"/>
+  <text x="596" y="106" fill="#222"><tspan font-family="monospace" font-weight="bold">49</tspan> reserved2</text>
+  <rect x="590" y="114" width="184" height="20" fill="#cfe3ff" stroke="#999" stroke-width="0.5"/>
+  <text x="596" y="128" fill="#222"><tspan font-family="monospace" font-weight="bold">50</tspan> endloopAddrsCoarseOffset</text>
+  <rect x="590" y="136" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="596" y="150" fill="#222"><tspan font-family="monospace" font-weight="bold">51</tspan> coarseTune</text>
+  <rect x="590" y="158" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="596" y="172" fill="#222"><tspan font-family="monospace" font-weight="bold">52</tspan> fineTune</text>
+  <rect x="590" y="180" width="184" height="20" fill="#ffd6d6" stroke="#999" stroke-width="0.5"/>
+  <text x="596" y="194" fill="#222"><tspan font-family="monospace" font-weight="bold">53</tspan> sampleID</text>
+  <rect x="590" y="202" width="184" height="20" fill="#cfe3ff" stroke="#999" stroke-width="0.5"/>
+  <text x="596" y="216" fill="#222"><tspan font-family="monospace" font-weight="bold">54</tspan> sampleModes</text>
+  <rect x="590" y="224" width="184" height="20" fill="#eeeeee" stroke="#999" stroke-width="0.5"/>
+  <text x="596" y="238" fill="#222"><tspan font-family="monospace" font-weight="bold">55</tspan> reserved3</text>
+  <rect x="590" y="246" width="184" height="20" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="596" y="260" fill="#222"><tspan font-family="monospace" font-weight="bold">56</tspan> scaleTuning</text>
+  <rect x="590" y="268" width="184" height="20" fill="#cfe3ff" stroke="#999" stroke-width="0.5"/>
+  <text x="596" y="282" fill="#222"><tspan font-family="monospace" font-weight="bold">57</tspan> exclusiveClass</text>
+  <rect x="590" y="290" width="184" height="20" fill="#cfe3ff" stroke="#999" stroke-width="0.5"/>
+  <text x="596" y="304" fill="#222"><tspan font-family="monospace" font-weight="bold">58</tspan> overridingRootKey</text>
+  <rect x="590" y="312" width="184" height="20" fill="#eeeeee" stroke="#999" stroke-width="0.5"/>
+  <text x="596" y="326" fill="#222"><tspan font-family="monospace" font-weight="bold">59</tspan> unused5</text>
+  <rect x="590" y="334" width="184" height="20" fill="#eeeeee" stroke="#999" stroke-width="0.5"/>
+  <text x="596" y="348" fill="#222"><tspan font-family="monospace" font-weight="bold">60</tspan> endOper</text>
+  <rect x="20" y="444" width="14" height="14" fill="#ffd6d6" stroke="#999" stroke-width="0.5"/>
+  <text x="40" y="456" font-size="12" fill="#222">索引 (41, 53)</text>
+  <rect x="148" y="444" width="14" height="14" fill="#ffe9b8" stroke="#999" stroke-width="0.5"/>
+  <text x="168" y="456" font-size="12" fill="#222">範囲 (43, 44)</text>
+  <rect x="276" y="444" width="14" height="14" fill="#e3d6ff" stroke="#999" stroke-width="0.5"/>
+  <text x="296" y="456" font-size="12" fill="#222">置き換え (46, 47)</text>
+  <rect x="404" y="444" width="14" height="14" fill="#cfe3ff" stroke="#999" stroke-width="0.5"/>
+  <text x="424" y="456" font-size="12" fill="#222">サンプル</text>
+  <rect x="532" y="444" width="14" height="14" fill="#e6f5e6" stroke="#999" stroke-width="0.5"/>
+  <text x="552" y="456" font-size="12" fill="#222">値</text>
+  <rect x="660" y="444" width="14" height="14" fill="#eeeeee" stroke="#999" stroke-width="0.5"/>
+  <text x="680" y="456" font-size="12" fill="#222">未使用・予約</text>
+  <text x="20" y="482" font-size="12" fill="#333">モジュレータの行き先に使えるのは「値」のジェネレータだけ。範囲は 2 バイトを Lo (1 バイト目)、Hi (2 バイト目) に分ける</text>
+</svg>

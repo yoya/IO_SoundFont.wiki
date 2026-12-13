@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="white-space:pre" viewBox="0 0 800 300" width="800" height="300" font-family="sans-serif" font-size="12">
+  <rect width="800" height="300" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">モジュレータのソース (SFModulator、16 ビット、リトルエンディアン)</text>
+  <text x="20" y="46" fill="#666" font-size="11">上の数字はビット番号。sfModSrcOper と sfModAmtSrcOper がこの形</text>
+  <text x="739.0" y="70" text-anchor="middle" fill="#666" font-size="11">0</text>
+  <text x="693.0" y="70" text-anchor="middle" fill="#666" font-size="11">1</text>
+  <text x="647.0" y="70" text-anchor="middle" fill="#666" font-size="11">2</text>
+  <text x="601.0" y="70" text-anchor="middle" fill="#666" font-size="11">3</text>
+  <text x="555.0" y="70" text-anchor="middle" fill="#666" font-size="11">4</text>
+  <text x="509.0" y="70" text-anchor="middle" fill="#666" font-size="11">5</text>
+  <text x="463.0" y="70" text-anchor="middle" fill="#666" font-size="11">6</text>
+  <text x="417.0" y="70" text-anchor="middle" fill="#666" font-size="11">7</text>
+  <text x="371.0" y="70" text-anchor="middle" fill="#666" font-size="11">8</text>
+  <text x="325.0" y="70" text-anchor="middle" fill="#666" font-size="11">9</text>
+  <text x="279.0" y="70" text-anchor="middle" fill="#666" font-size="11">10</text>
+  <text x="233.0" y="70" text-anchor="middle" fill="#666" font-size="11">11</text>
+  <text x="187.0" y="70" text-anchor="middle" fill="#666" font-size="11">12</text>
+  <text x="141.0" y="70" text-anchor="middle" fill="#666" font-size="11">13</text>
+  <text x="95.0" y="70" text-anchor="middle" fill="#666" font-size="11">14</text>
+  <text x="49.0" y="70" text-anchor="middle" fill="#666" font-size="11">15</text>
+  <rect x="26" y="76" width="276" height="40" fill="#fff6cc" stroke="#333"/>
+  <text x="164.0" y="101" text-anchor="middle" fill="#222">Type (カーブ)</text>
+  <rect x="302" y="76" width="46" height="40" fill="#ffe2e2" stroke="#333"/>
+  <text x="325.0" y="101" text-anchor="middle" fill="#222">P</text>
+  <rect x="348" y="76" width="46" height="40" fill="#e3d6ff" stroke="#333"/>
+  <text x="371.0" y="101" text-anchor="middle" fill="#222">D</text>
+  <rect x="394" y="76" width="46" height="40" fill="#cfe3ff" stroke="#333"/>
+  <text x="417.0" y="101" text-anchor="middle" fill="#222">CC</text>
+  <rect x="440" y="76" width="322" height="40" fill="#e6f5e6" stroke="#333"/>
+  <text x="601.0" y="101" text-anchor="middle" fill="#222">Index (番号)</text>
+  <text x="20" y="146" fill="#333">Type: 0 直線、1 凹、2 凸、3 スイッチ。ビット 11〜15 が 1 ならモジュレータを無視</text>
+  <text x="20" y="165" fill="#333">P (極性): 0 片側 (0〜1)、1 両側 (-1〜1)      D (向き): 0 増える、1 減る</text>
+  <text x="20" y="184" fill="#333">CC = 0: Index は 0 なし、2 ベロシティ、3 ノート番号、10 ポリプレッシャー、13 チャンネルプレッシャー、</text>
+  <text x="20" y="203" fill="#333">            14 ピッチホイール、16 ベンド幅、127 リンク (ほかは予約)</text>
+  <text x="20" y="222" fill="#333">CC = 1: Index は MIDI のコントロールチェンジ番号 (0, 6, 32, 38, 98〜101, 120〜127 は不可)</text>
+  <text x="20" y="241" fill="#333" font-family="monospace">例: 0x00DB = 0000 0000 1101 1011 → CC=1, Index=91 (リバーブ)</text>
+  <text x="20" y="260" fill="#333" font-family="monospace">例: 0x0502 = 0000 0101 0000 0010 → Type=1 (凹), D=1, Index=2 (ベロシティ)</text>
+  <text x="20" y="279" fill="#333">sfModDestOper: 最上位ビットが 1 なら、下位 15 ビットはリンク先のモジュレータの番号</text>
+</svg>

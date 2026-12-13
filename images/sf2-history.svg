@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="white-space:pre" viewBox="0 0 800 250" width="800" height="250" font-family="sans-serif" font-size="12">
+  <rect width="800" height="250" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">SoundFont の版の系譜</text>
+  <text x="20" y="46" fill="#666" font-size="11">日付は 2.04 の仕様書の改訂履歴による。SF3 は FluidSynth が扱う非公式の拡張</text>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+  <g stroke="#333" stroke-width="1">
+    <rect x="20" y="70" width="160" height="56" fill="#eeeeee"/>
+    <rect x="215" y="70" width="160" height="56" fill="#e8f0ff"/>
+    <rect x="410" y="70" width="170" height="56" fill="#e8f0ff"/>
+    <rect x="615" y="70" width="165" height="56" fill="#e8f0ff"/>
+    <rect x="410" y="160" width="170" height="56" fill="#e6f5e6"/>
+    <rect x="615" y="160" width="165" height="56" fill="#ffe8e8"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="100" y="92">1.0 → 1.5 (非公開)</text><text x="100" y="112" font-size="11">AWE32 / EMU8000</text>
+    <text x="295" y="92">2.00a / 2.00b</text><text x="295" y="112" font-size="11">1995-10-18 / 1997-05-02</text>
+    <text x="495" y="92">2.01</text><text x="495" y="112" font-size="11">1997-08-02 モジュレータ</text>
+    <text x="697" y="92">2.04</text><text x="697" y="112" font-size="11">2002-09-10 sm24 (24 ビット)</text>
+    <text x="495" y="182">プリセットは相対値</text><text x="495" y="202" font-size="11">2 で導入</text>
+    <text x="697" y="182">SF3 (ifil 3.x)</text><text x="697" y="202" font-size="11">Ogg Vorbis、種類 0x10</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M180 98 L213 98"/><path d="M375 98 L408 98"/><path d="M580 98 L613 98"/>
+    <path d="M330 126 L440 158"/>
+  </g>
+  <text x="20" y="240" fill="#666" font-size="11">2.00a が最初の公開草案。2.00b で layer / split を zone という用語に改めた</text>
+</svg>
