@@ -13,7 +13,7 @@
 | `tree()` | プリセットからサンプルまでの木構造を表示する (中で `analyze()` を呼ぶ) |
 | `dump($opts = array())` | チャンク構造と中身を表示する。`$opts['hexdump']` が真なら、RIFF ヘッダ・各 LIST のヘッダ (12 バイト)・各サブチャンク (ヘッダと中身) の元のバイト列を 16 進ダンプで添える |
 | `build()` | .sf2 のデータを作って文字列で返す。LIST と RIFF のサイズは計算し直す。4 文字でない ID のチャンクがあると `IO_SoundFont_Exception` |
-| `parseChunkLIST($reader)` / `buildChunkLIST($writer, $id_LIST, $chunkLIST)` | LIST を 1 個読む / 書く (`parse()` と `build()` の中で使う) |
+| `parseChunkLIST($reader)` / `buildChunkLIST($writer, $id_LIST, $chunkLIST)` | LIST を 1 個読む / 書く (`parse()` と `build()` の中で使う)。読むとき、サブチャンクが LIST の大きさを超える、または LIST の終わりに余りがあると `IO_SoundFont_Exception` |
 | `bagTree()` `generatorTree()` `modulatorTree()` `instrumentTree()` | `tree()` の中で使う表示 |
 
 | プロパティ | 内容 |
@@ -40,6 +40,7 @@
 | `id` | サブチャンク ID (4 文字) |
 | `data` | 中身のバイト列 |
 | `detail` | 解釈した中身 ([設計](https://github.com/yoya/IO_SoundFont/wiki/Design) の「detail のキー」) |
+| `_pad` | 大きさが奇数のときに後に続くパディングの 1 バイト。初期値は `"\0"` |
 | `_offset` | 入力の中でのサブチャンクの位置。`parse()` で読んだものだけにあり、自分で作ったチャンクでは `null` (16 進ダンプしない) |
 
 ## IO_SoundFont_Generator

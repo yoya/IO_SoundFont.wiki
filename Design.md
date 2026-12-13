@@ -14,7 +14,7 @@
 | `IO_SoundFont_Modulator` | モジュレータのソース (sfModulator の 16 ビット) の読み書きと文字列化 |
 | `IO_SoundFont_Sample` | サンプルヘッダのレコード (shdr) の書き出しと文字列化 |
 | `IO_SoundFont_WaveData` | PCM データを WAV にする |
-| `IO_SoundFont_Exception` | RIFF / sfbk / LIST の ID が違うときの例外 |
+| `IO_SoundFont_Exception` | RIFF / sfbk / LIST の ID が違うとき、LIST の大きさとサブチャンクが合わないときの例外 |
 | `IO_Bit` (別パッケージ) | バイト単位の読み書き |
 
 `IO/SoundFont.php` は `IO/SoundFont/WaveData.php` を読みません。WAV を作るときは別に `require_once` します (composer の autoload では自動で読まれます)。
@@ -74,6 +74,8 @@ sfbk = array(
 - `detail` が無い、または `parseChunkData()` の結果から変わっていない (`_` で始まるキーは比べない) ときは、`data` をそのまま書きます。
 - `detail` を書き換えたときは、`detail` から作り直します。INFO の文字列は NUL で終わる偶数長にし、名前は 20 バイトに NUL で詰めます。
 
+中身が奇数長なら、その後に `_pad` の 1 バイトを書きます (自分で作ったチャンクでは 0)。
+
 何も書き換えなければ、元と同じバイト列になります。
 
 # 実装詳細
@@ -82,6 +84,8 @@ sfbk = array(
 
 - RIFF のサイズとデータの長さが合わないときは、メッセージを標準エラーに出して続けます。
 - LIST の中は、残りが 8 バイト以上ある間、サブチャンクを読みます。同じ ID のサブチャンクが 2 つあると、後のものだけが残ります。
+- 大きさが奇数のサブチャンクは、続くパディングの 1 バイトをチャンクの `_pad` に入れます (`data` には含めません)。
+- サブチャンク (とパディング) が LIST の大きさを超えるとき、LIST の終わりに 8 バイト未満の余りがあるときは `IO_SoundFont_Exception` を投げます。
 - LIST は順番に `INFO`, `sdta`, `pdta` として入れます。LIST の中の ID (`INFO` など) は確かめません。
 
 ## dump
@@ -94,12 +98,12 @@ INFO の文字列は末尾の NUL を除いて表示します。`smpl` はサン
 ## エラー
 
 - RIFF, sfbk, LIST の ID が違うときは `IO_SoundFont_Exception` を投げます。
+- サブチャンクが LIST の大きさを超えるとき、LIST の終わりに余りがあるときも `IO_SoundFont_Exception` を投げます。
 - データが途中で切れているときは、IO_Bit が例外を投げます (IO_Bit 4 では `IO_Bit_Exception`)。
 
 # 既知の制限
 
 - レコードの大きさの倍数でない pdta のチャンクがあると、`dump()` や `analyze()` が IO_Bit の例外で止まる。
-- 奇数長のチャンクの後の詰め物 (pad byte) を扱わない (SF2 のチャンクは偶数長と決まっている)。
 - `irom`, `iver`, `sm24` などは解釈しない (dump は大きさだけ表示し、build はそのまま書く)。
 - `pdtaMap['phdr']` は、同じバンクとプリセット番号のプリセットが複数あると後のものだけが残る。
 - build で名前が 20 バイトを超えると切り詰める。ちょうど 20 バイトだと NUL で終わらない。
